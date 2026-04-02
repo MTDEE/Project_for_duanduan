@@ -1,0 +1,147 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Segoe UI', sans-serif;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(270deg, #ff4e50, #1a2a6c, #000000);
+      background-size: 600% 600%;
+      animation: gradientMove 15s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      max-width: 800px;
+      padding: 20px;
+    }
+
+    .text {
+      font-size: 2rem;
+      opacity: 0;
+      transform: scale(0.95);
+      transition: all 1.5s ease;
+    }
+
+    .show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .final-img {
+      width: 300px;
+      margin-top: 30px;
+      border-radius: 20px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 1.5s ease;
+    }
+
+    .final-img.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .progress {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60%;
+      height: 4px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: white;
+      transition: width 0.3s;
+    }
+
+  </style>
+</head>
+<body>
+
+  <audio autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8b5b6c1a1.mp3?filename=romantic-piano-110997.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <div id="text" class="text"></div>
+    <img id="finalImage" class="final-img" src="S__77832196_0.jpg">
+  </div>
+
+  <div class="progress">
+    <div id="bar" class="bar"></div>
+  </div>
+
+  <script>
+    const messages = [
+      "Hey 段段...",
+      "Don’t rush this.",
+      "Just stay for a bit.",
+      "I made something for you.",
+      "Not because I had to...",
+      "But because I wanted to.",
+      "You are my first Taiwanese friend, 段段.",
+      "謝謝妳當我的第一個台灣朋友。",
+      "And yeah... that actually means something to me.",
+      "I remember what you told me...",
+      "About the honey from Thailand.",
+      "That got taken away.",
+      "So I fixed that.",
+      "這是我的一點心意，希望妳會喜歡。",
+      "And the Thai tea you liked...",
+      "Didn’t forget that either.",
+      "There’s also something else.",
+      "A small Valentine’s gift.",
+      "Not a big deal...",
+      "But not something I’d do for just anyone.",
+      "So yeah...",
+      "Wait..."
+    ];
+
+    const textDiv = document.getElementById("text");
+    const bar = document.getElementById("bar");
+    const finalImage = document.getElementById("finalImage");
+
+    let index = 0;
+
+    function showNext() {
+      if (index < messages.length) {
+        textDiv.classList.remove("show");
+        setTimeout(() => {
+          textDiv.innerText = messages[index];
+          textDiv.classList.add("show");
+          bar.style.width = ((index+1)/messages.length)*100 + "%";
+          index++;
+        }, 400);
+      } else {
+        // FINAL REVEAL
+        textDiv.innerText = "段段, this is my favorite moment with you.";
+        finalImage.classList.add("show");
+      }
+    }
+
+    setInterval(showNext, 3500);
+  </script>
+
+</body>
+</html>
